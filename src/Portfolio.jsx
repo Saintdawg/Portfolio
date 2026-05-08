@@ -604,6 +604,7 @@ function ResumeSection() {
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrollY, setScrollY] = useState(0);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const link = document.createElement("link");
@@ -716,7 +717,7 @@ export default function Portfolio() {
             </svg>
           <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#F0F0F0" }}>Jamar Fordham</span>
         </div>
-        <div style={{ display: "flex", gap: 28, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 28, alignItems: "center" }} className="nav-sections">
           {SECTIONS.map((s) => (
             <span key={s} onClick={() => scrollTo(s)} style={{
               fontFamily: "'DM Sans', sans-serif", fontSize: "0.8rem", textTransform: "uppercase",
@@ -728,7 +729,32 @@ export default function Portfolio() {
             </span>
           ))}
         </div>
+        <div onClick={() => setIsMenuOpen(!isMenuOpen)} className="hamburger" style={{ cursor: "pointer", display: "none" }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F0F0F0" strokeWidth="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </div>
       </nav>
+
+      {isMenuOpen && (
+        <div className="mobile-menu" style={{
+          position: "fixed", top: 60, left: 0, right: 0, zIndex: 99,
+          background: "rgba(10,10,10,0.95)", backdropFilter: "blur(20px)",
+          padding: "1rem 1.2rem", display: "flex", flexDirection: "column", gap: 16,
+        }}>
+          {SECTIONS.map((s) => (
+            <span key={s} onClick={() => { scrollTo(s); setIsMenuOpen(false); }} style={{
+              fontFamily: "'DM Sans', sans-serif", fontSize: "0.9rem", textTransform: "uppercase",
+              letterSpacing: 2, color: activeSection === s ? "#C8FF32" : "#F0F0F0",
+              cursor: "pointer", transition: "color 0.3s ease", padding: "0.5rem 0",
+            }}>
+              {s === "sono" ? "SONO" : s}
+            </span>
+          ))}
+        </div>
+      )}
 
       {/* HERO */}
       <section id="home" style={{ minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", position: "relative", padding: "0 2rem", textAlign: "center" }}>
@@ -1023,7 +1049,8 @@ export default function Portfolio() {
           div[style*="grid-template-columns: repeat(3"] { grid-template-columns: 1fr !important; }
           div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
           nav { padding: 1rem 1.2rem !important; }
-          nav > div:last-child { display: none !important; }
+          .nav-sections { display: none !important; }
+          .hamburger { display: block !important; }
         }
       `}</style>
     </div>
